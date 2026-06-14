@@ -1,0 +1,98 @@
+[
+  {
+    "producto_id": 1,
+    "nombre": "AL FINAL DEL TUNEL",
+    "descripcion": "LIBRO DE MISTERIO",
+    "precio": 120.0,
+    "stock_actual": 10,
+    "stock_minimo": 1,
+    "categoria_id": 1,
+    "portada": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ_5cEs0qBJuWBcjBg8f8hJrrmb3zXwr651pg&s",
+    "fecha_registro": "2026-01-01",
+    "nombre_categoria": "MISTERIIO"
+  },
+  {
+    "producto_id": 2,
+    "nombre": "LA LLAVE DE LA ABUELA",
+    "descripcion": "CUENTO INFANTIL",
+    "precio": 70.0,
+    "stock_actual": 10,
+    "stock_minimo": 1,
+    "categoria_id": 2,
+    "portada": "https://assets9.domestika.org/course-images/000/020/739/20739-big.jpg",
+    "fecha_registro": "2026-01-01",
+    "nombre_categoria": "INFANTIL"
+  },
+  {
+    "producto_id": 3,
+    "nombre": "ANIMALES DEL BOSQUE",
+    "descripcion": "CUENTO INFANTIL",
+    "precio": 50.0,
+    "stock_actual": 10,
+    "stock_minimo": 1,
+    "categoria_id": 2,
+    "portada": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS_O8quT-rBMW6O7Ftb34RAjKnFOSsk2NSNAw&s",
+    "fecha_registro": "2026-01-01",
+    "nombre_categoria": "INFANTIL"
+  },
+  {
+    "producto_id": 4,
+    "nombre": "HUELLAS DE AMOR",
+    "descripcion": "LIBRO DE ROMANCE",
+    "precio": 100.0,
+    "stock_actual": 10,
+    "stock_minimo": 1,
+    "categoria_id": 3,
+    "portada": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRX8ENXBAK-Dc43nemd-fZeVL2NVoCR2RZQHA&s",
+    "fecha_registro": "2026-01-01",
+    "nombre_categoria": "ROMANCE"
+  },
+  {
+    "producto_id": 5,
+    "nombre": "REYES CAIDOS",
+    "descripcion": "FANTASIA",
+    "precio": 140.0,
+    "stock_actual": 10,
+    "stock_minimo": 1,
+    "categoria_id": 4,
+    "portada": "https://template.canva.com/EAFjNCKkDPI/2/0/1003w-vrb3LHyOaXg.jpg",
+    "fecha_registro": "2026-01-01",
+    "nombre_categoria": "FANTASIA"
+  },
+  {
+    "producto_id": 6,
+    "nombre": "AGILIDAD EMPRESARIAL",
+    "descripcion": "MEJORA EMPRESARIAL",
+    "precio": 170.0,
+    "stock_actual": 10,
+    "stock_minimo": 1,
+    "categoria_id": 5,
+    "portada": "https://images.cdn2.buscalibre.com/fit-in/360x360/a2/a9/a2a974e4dab2b2a21b2a62b375c3fbcd.jpg",
+    "fecha_registro": "2026-01-01",
+    "nombre_categoria": "FINANZAS"
+  },
+  {
+    "producto_id": 7,
+    "nombre": "CON - CIENCIA",
+    "descripcion": "CIENCIA Y CONCIENCIA",
+    "precio": 95.0,
+    "stock_actual": 10,
+    "stock_minimo": 1,
+    "categoria_id": 6,
+    "portada": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTh7ywrx6gC76yLO0ROQ90wUkf5dUf-uIL5Xw&s",
+    "fecha_registro": "2026-01-01",
+    "nombre_categoria": "CIENCIA"
+  },
+  {
+    "producto_id": 8,
+    "nombre": "HACKERS",
+    "descripcion": "OTROS",
+    "precio": 78.0,
+    "stock_actual": 10,
+    "stock_minimo": 1,
+    "categoria_id": 7,
+    "portada": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRbe0uOlt3RQ114CgpJJ32DwhL5jd_dSbvpHQ&s",
+    "fecha_registro": "2026-01-01",
+    "nombre_categoria": "OTROS"
+  }
+]

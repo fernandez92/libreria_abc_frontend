@@ -1,0 +1,20 @@
+<IfModule mod_headers.c>
+    Header set Access-Control-Allow-Origin "*"
+</IfModule>
+
+<IfModule mod_rewrite.c>
+    # Desactiva la búsqueda automática de archivos similares por seguridad
+    Options -MultiViews -Indexes
+    
+    RewriteEngine On
+    RewriteBase /libreria_abc/
+
+    # Ignorar archivos y carpetas reales
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+
+    # REGLA EXACTA: Transforma /page-libros en index.php?opt=page&page=libros
+    # ([^-]+) captura todo lo que esté después del guion
+    RewriteRule ^page-([^-/]+)/?$ index.php?opt=page&page=$1 [L,QSA]
+</IfModule>

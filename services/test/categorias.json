@@ -1,0 +1,37 @@
+[
+  {
+    "categoria_id": 1,
+    "nombre_categoria": "MISTERIIO",
+    "descripcion": "LIBROS DE MISTERIO"
+  },
+  {
+    "categoria_id": 2,
+    "nombre_categoria": "INFANTIL",
+    "descripcion": "LIBROS INFANTILES"
+  },
+  {
+    "categoria_id": 3,
+    "nombre_categoria": "ROMANCE",
+    "descripcion": "LIBROS DE ROMANCE"
+  },
+  {
+    "categoria_id": 4,
+    "nombre_categoria": "FINANZAS",
+    "descripcion": "LIBROS DE FINANZAS"
+  },
+  {
+    "categoria_id": 5,
+    "nombre_categoria": "FANTASIA",
+    "descripcion": "LIBROS DE FANTASIA"
+  },
+  {
+    "categoria_id": 6,
+    "nombre_categoria": "CIENCIA",
+    "descripcion": "LIBROS DE CIENCIA"
+  },
+  {
+    "categoria_id": 7,
+    "nombre_categoria": "OTROS",
+    "descripcion": "DIFERENTES CONTENIDOS"
+  }
+]

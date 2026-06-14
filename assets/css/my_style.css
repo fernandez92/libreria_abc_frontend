@@ -1,0 +1,330 @@
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 13px !important;
+  overflow: hidden;
+}
+.top_bar {
+  background-color: #2f9be8;
+  color: #ffffff;
+  width: 100%;
+  height: 65px;
+  margin: 0px;
+  float: left;
+  padding: 3px;
+  position: fixed;
+}
+
+.content-pages {
+  background-color: #f3f3f3 !important;
+  padding: 0px !important;
+  height: 100vh !important;
+  overflow-y: auto;
+}
+.menu-left {
+  background-color: #ffffff;
+  color: #2f9be8;
+}
+.left_bar {
+  width: 100%;
+  height: 100vh;
+}
+.title_left_bar {
+  width: 100%;
+  color: #2f9be8;
+  text-align: center;
+  font-weight: bold;
+  font-size: 18px;
+  padding: 5px;
+}
+.item_menu {
+  width: 100%;
+  padding: 6px;
+  cursor: pointer;
+  text-align: left;
+  float: left;
+
+  text-indent: 10px;
+  border-bottom: 1px solid #eeeeee !important;
+  font-weight: 500;
+  text-align: left;
+  text-indent: 8px;
+  color: #2f9be8;
+}
+
+.table > :not(:first-child) {
+  border-top: none !important;
+}
+
+.content-table {
+  padding: 0px !important;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.item_menu a {
+  text-decoration: none !important;
+  color: #000000;
+  font-weight: bold;
+}
+
+.books-list {
+  float: left;
+  overflow: hidden;
+}
+.card-book {
+  background-color: #ffffff;
+  height: 450px;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: -2px 9px 5px -9px #000000;
+  cursor: pointer;
+}
+.head-card-book {
+  width: 100%;
+  height: 280px !important;
+}
+
+.head-card-book img {
+  width: 100%;
+  border-radius: 8px;
+  height: 100%;
+}
+.body-card-book {
+  width: 100%;
+  float: left;
+}
+.name_book {
+  font-size: 13px;
+  font-weight: bold;
+}
+.categ_book {
+  color: #2f9be8;
+  font-size: 11px;
+}
+
+.price_book {
+  width: 100%;
+  font-size: 19px;
+  font-weight: bold;
+}
+.btn_buy {
+  background-color: #2f9be8 !important;
+  border: none;
+  border-radius: 8px;
+  padding-left: 6px !important;
+  padding-right: 6px !important;
+  color: #ffffff;
+  float: right;
+  font-size: 25px;
+}
+
+.btn_sell {
+  background-color: transparent !important;
+  color: #ffffff !important;
+  border: none;
+  border-radius: 50% !important;
+  width: 40px !important;
+  height: 40px !important;
+  line-height: 40px !important;
+  font-size: 20px !important;
+  float: left;
+  margin-left: 80%;
+}
+
+.btn_sell:hover {
+  background-color: #ffffff75 !important;
+}
+
+.cont-car {
+  margin-top: 70px;
+  overflow: hidden;
+  width: 98% !important;
+  margin-left: 1%;
+}
+
+.card-carrito {
+  background-color: #ffffff !important;
+  border-radius: 8px;
+  padding: 6px !important;
+  margin-top: 8px;
+}
+
+.item-car {
+  padding: 0px !important;
+  --bs-gutter-x: 0 !important;
+}
+.img_item_car {
+  height: 100px;
+  background-color: #eeeeee;
+}
+.img_item_car img {
+  width: 100%;
+  height: 100%;
+}
+
+.precio_item_carrito {
+  font-weight: bold !important;
+  font-size: 16px !important;
+}
+
+.totals {
+  background-color: #ffffff;
+  border-radius: 8px !important;
+}
+
+.item_totals {
+  width: 100%;
+  float: left;
+  margin-top: 3px;
+  padding: 5px;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.more {
+  background-color: #2f9be8;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 5px;
+  float: left;
+  width: 30px;
+  height: 30px;
+}
+
+.quit {
+  background-color: #d41e1e;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 5px;
+  float: left;
+  width: 30px;
+  height: 30px;
+}
+
+.cant-item-car {
+  width: 90px;
+  font-weight: bold;
+  height: 30px;
+  float: left;
+  text-align: center;
+  line-height: 30px;
+}
+
+.btn_pay {
+  border: none;
+  padding: 8px;
+  background-color: #2f9be8;
+  color: #ffffff;
+  border-radius: 12px;
+  width: 90%;
+  margin-left: 5%;
+  font-size: 20px !important;
+  font-weight: bold;
+}
+
+.cli_list {
+  position: absolute;
+  width: 96%;
+  background-color: #ffffff;
+  overflow: hidden;
+}
+
+.cli_itm {
+  width: 100%;
+  margin-top: 4px;
+  padding: 13px;
+  line-height: 5px;
+  display: block;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.cli_itm:hover {
+  background-color: #d6d6d6;
+}
+table {
+  background-color: #ffffff;
+}
+thead tr th {
+  background-color: #2f9be8 !important;
+  color: #ffffff;
+  border-style: none !important;
+  border-bottom: none !important;
+}
+
+.categ-libro {
+  margin-top: 0px !important;
+}
+
+.num_car {
+  position: absolute;
+  background-color: red;
+  color: #fff;
+  font-size: 12px;
+  margin-top: -14px;
+  font-weight: bold;
+  height: 30px !important;
+  padding: 3px;
+  margin-left: 15px;
+  border-radius: 5px;
+}
+
+.categoria_libro {
+  width: 100%;
+  float: left;
+  padding: 5px;
+
+  margin: 2px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.categoria_libro:hover {
+  background-color: #d1dce4ad;
+}
+.table > :not(caption) > * > * {
+  border-bottom: none !important;
+}
+@media screen and (min-width: 481px) {
+  .card-book {
+    width: 90% !important;
+    float: left !important;
+    margin-left: 5% !important;
+  }
+  .img_item_car {
+    height: 400px !important;
+  }
+}
+
+@media screen and (min-width: 768px) {
+  .card-book {
+    width: 46% !important;
+    float: left !important;
+    margin-left: 2% !important;
+  }
+  .img_item_car {
+    height: auto !important;
+  }
+}
+
+@media screen and (min-width: 1024px) {
+  .card-book {
+    width: 21% !important;
+    float: left !important;
+    margin-left: 2% !important;
+  }
+  .img_item_car {
+    height: auto !important;
+  }
+}
+
+@media screen and (max-width: 1024px) {
+  .menu-left {
+    display: none;
+  }
+  .img_item_car {
+    height: auto !important;
+  }
+}
