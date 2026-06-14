@@ -7,7 +7,7 @@
     Options -MultiViews -Indexes
     
     RewriteEngine On
-    RewriteBase /libreria_abc/
+    RewriteBase /libreria_abc_frontend/
 
     # Ignorar archivos y carpetas reales
     RewriteCond %{REQUEST_FILENAME} -f [OR]
