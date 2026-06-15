@@ -1,11 +1,31 @@
 <div class="row justify-content-center" style="margin-top:70px;">
 
-    <div class="col-11">
-        <button type="button" class="btn btn-primary btn-new_cli " data-bs-toggle="modal"
+
+    <div class="col-lg-11 title-page">
+        <h3>Usuarios</h3>
+        <label>gestión de usuarios</label>
+
+        <button type="button" class="btn btn-primary btn_new btn-new_cli " data-bs-toggle="modal"
             data-bs-target="#exampleModal">
             <i class="fa-solid fa-plus"></i> nuevo usuario
         </button>
+
     </div>
+
+
+    <div class="col-11 box_filter_new">
+
+        <div class="col-lg-4 col-md-6 col-sm-12 control-search">
+            <div class="input-group mb-3">
+                <span class="input-group-text" id="basic-addon1"><i class="fa-solid fa-magnifying-glass"></i></span>
+                <input type="text" class="form-control search_control" placeholder="Buscar usuario..."
+                    aria-label="Buscar">
+            </div>
+        </div>
+
+    </div>
+
+
 
     <div class="col-11 m-3 content-table">
 
@@ -16,7 +36,7 @@
                     <th scope="col">Usuario</th>
                     <th scope="col">Rol</th>
                     <th scope="col">Clave</th>
-
+                    <th scope="col"></th>
                 </tr>
             </thead>
             <tbody>
@@ -37,7 +57,7 @@
 
 <div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
     aria-hidden="true">
-    <div class="modal-dialog modal-lg" role="document">
+    <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
         <div class="modal-content">
             <div class="modal-header">
                 <h5 class="modal-title" id="exampleModalLabel">Usuario</h5>
@@ -55,29 +75,25 @@
 
 
 
-
-                    <div style="width:100%;height:20px;"></div>
-                    <div class="col-lg-12 col-md-6 col-sm-12">
-                        Nombre de usuario :
-                    </div>
-                    <div class="col-lg-12 col-md-6 col-sm-12">
-                        <input type="text" name="usuario" id="usuario" class="form-control" cod_sel="0">
-                    </div>
-
-                    <div style="width:100%;height:20px;"></div>
-                    <div class="col-lg-12 col-md-6 col-sm-12">
-                        Clave :
-                    </div>
-                    <div class="col-lg-12 col-md-6 col-sm-12">
-                        <input type="password" name="clave" id="clave" class="form-control" cod_sel="0">
+                    <div class="col-lg-6 col-md-6 col-sm-12 cont-input">
+                        <p class="title_control_form"> Nombre de usuario :</p>
+                        <input type="text" name="usuario" id="usuario" class="form-control" cod_sel="0"
+                            placeholder="admin">
                     </div>
 
 
-                    <div style="width:100%;height:20px;"></div>
-                    <div class="col-lg-12 col-md-6 col-sm-12">
-                        Rol :
+
+                    <div class="col-lg-6 col-md-6 col-sm-12 cont-input">
+                        <p class="title_control_form"> Clave :</p>
+                        <input type="password" name="clave" id="clave" class="form-control" cod_sel="0"
+                            placeholder="******">
                     </div>
-                    <div class="col-lg-12 col-md-6 col-sm-12">
+
+
+
+
+                    <div class="col-lg-6 col-md-6 col-sm-12 cont-input">
+                        <p class="title_control_form"> Rol :</p>
                         <select name="rol" id="rol" class="form-control" cod_sel="0">
                             <option value="ADMIN">ADMIN</option>
                         </select>

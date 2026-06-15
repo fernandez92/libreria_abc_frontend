@@ -14,12 +14,15 @@
                 <tr>
                     <th scope="col">#</th>
                     <th scope="col">Categoria</th>
-                    <th scope="col">Descripción</th>
                     <th scope="col">Nombre</th>
+                    <th scope="col">Descripción</th>
                     <th scope="col">Portada</th>
                     <th scope="col">Precio</th>
                     <th scope="col">Stock actual</th>
                     <th scope="col">Stock minimo</th>
+
+                    <th scope="col"></th>
+
 
                 </tr>
             </thead>
@@ -116,6 +119,7 @@
                     <div class="col-lg-12 col-md-6 col-sm-12">
                         link foto portada:
                     </div>
+                    <div class="link_portada"></div>
                     <div class="col-lg-12 col-md-6 col-sm-12">
                         <input type="text" name="portada" id="portada" class="form-control" cod_sel="0">
                     </div>

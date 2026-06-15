@@ -9,14 +9,14 @@ const listarCategorias = async () => {
 
     let content = $(".categ-libro");
     let items = `
-  <div class="col-2 categoria_libro" cat_cod="">
-Todos
+  <div class="categoria_libro categoria_active" cat_cod="">
+TODOS
     </div>
    `;
     if (Array.isArray(categorias)) {
       categorias.map((item) => {
         items += `
-      <div class="col-2 categoria_libro" cat_cod="${item.categoria_id}">
+      <div class=" categoria_libro" cat_cod="${item.categoria_id}">
       ${item.nombre_categoria}
     </div>
 `;

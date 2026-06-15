@@ -17,6 +17,13 @@ const listarUsuarios = async () => {
                       <td>${usu.username}</td>
                       <td>${usu.rol}</td>
                       <td>*******</td>
+                      <th scope="col">
+                    <button type="button" cod_edit="${usu.usuairo_id}" class="btn btn-edit" data-bs-toggle="modal"
+            data-bs-target="#exampleModal">
+                    <i class="fa-solid fa-pen"></i>
+                    </button>              
+                    </th>
+
                        
                   </tr>
               `);

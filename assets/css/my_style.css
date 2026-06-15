@@ -4,29 +4,128 @@ body {
   overflow: hidden;
 }
 .top_bar {
-  background-color: #2f9be8;
-  color: #ffffff;
+  background-color: #fff;
   width: 100%;
   height: 65px;
   margin: 0px;
   float: left;
   padding: 3px;
   position: fixed;
+  border-bottom: 1px solid #dededeb6;
+  z-index: 999999;
 }
 
+.control-search {
+  font-size: 13px !important;
+}
+
+.form-control {
+  font-size: 13px !important;
+}
+
+.btn {
+  font-size: 13px !important;
+  border-radius: 10px !important;
+  padding: 10px !important;
+}
+
+.close {
+  color: #6e6e6e;
+  border: 1px solid #c7c7c7;
+  background-color: transparent;
+
+  padding: 5px !important;
+  width: 25px;
+  height: 25px;
+  line-height: 10px !important;
+  font-size: 14px;
+  border-radius: 8px;
+}
 .content-pages {
-  background-color: #f3f3f3 !important;
+  background-color: #f8f9fc !important;
   padding: 0px !important;
   height: 100vh !important;
   overflow-y: auto;
 }
+
+input,
+select,
+textarea {
+  border-radius: 10px !important;
+}
+
+.search_control {
+  border-radius: 0px 10px 10px 0px !important;
+}
+
+.modal {
+  z-index: 99999999;
+}
+.modal-backdrop {
+  z-index: 9999999 !important;
+}
+.modal-header {
+  border: none !important;
+  padding: 1px !important;
+}
+
+.modal-footer {
+  border: none !important;
+  padding: 1px !important;
+}
+.modal-content {
+  padding: 20px !important;
+  background-color: #fff;
+  border-radius: 8px;
+  color: #575757 !important;
+}
+
+.title_control_form {
+  display: block;
+  margin: 0px !important;
+  padding: 3px;
+  font-weight: bold;
+}
+
+.cont-input {
+  margin-top: 13px !important;
+}
+
+.cont-input input,
+select,
+textarea {
+  padding: 8px !important;
+}
+
+.btn-secondary {
+  background-color: #c7c7c7 !important;
+  border: 1px solid #c7c7c7 !important;
+  color: #333;
+}
+
+input:focus {
+  outline: 0 !important;
+  box-shadow: none !important;
+  border-color: dashed;
+}
+
+.modal-title {
+  font-size: 16px !important;
+  font-weight: bold;
+  color: #000000 !important;
+}
+
 .menu-left {
   background-color: #ffffff;
-  color: #2f9be8;
+  color: #ffffff !important;
+  padding: 0px !important;
 }
 .left_bar {
   width: 100%;
   height: 100vh;
+  background-color: #ffffff;
+  box-shadow: 0px 1px 5px #dedede;
+  border-right: 2px solid #dedede1c;
 }
 .title_left_bar {
   width: 100%;
@@ -37,28 +136,88 @@ body {
   padding: 5px;
 }
 .item_menu {
-  width: 100%;
+  width: 80%;
+  margin-left: 10%;
   padding: 6px;
   cursor: pointer;
   text-align: left;
   float: left;
-
   text-indent: 10px;
-  border-bottom: 1px solid #eeeeee !important;
   font-weight: 500;
   text-align: left;
   text-indent: 8px;
-  color: #2f9be8;
+  height: 40px;
+  border-radius: 8px;
+  overflow: hidden;
+  margin-top: 10px;
+  color: #333333;
+}
+.item_menu a {
+  height: 40px;
+  display: block;
+  width: fit-content;
+  float: left;
+  line-height: 35px;
+}
+.item_menu i {
+  font-size: 15px !important;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  float: left;
+  overflow: hidden;
+  text-align: center;
+  line-height: 30px;
+  text-indent: 0px !important;
+}
+
+.active_item_menu {
+  background-color: #2f9be8;
+  color: #ffffff;
+}
+
+.item_menu a {
+  color: #333333;
 }
 
 .table > :not(:first-child) {
   border-top: none !important;
 }
 
+.title-page h3 {
+  font-weight: bold;
+  display: block;
+  float: left;
+  height: 25px;
+  line-height: 25px;
+  color: #5e5e5e !important;
+  padding: 15px;
+}
+.title-page label {
+  display: block;
+  float: left;
+  height: 25px;
+  line-height: 35px;
+  padding: 15px;
+  text-indent: 0px !important;
+  padding-left: 0px !important;
+  color: #747474;
+}
+
+.box_filter_new {
+  margin-top: 20px;
+  padding: 15px !important;
+  background-color: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0px 1px 5px #dedede !important;
+}
+
 .content-table {
-  padding: 0px !important;
+  padding: 15px !important;
   border-radius: 8px;
   overflow: hidden;
+  background-color: #ffffff !important;
+  box-shadow: 0px 1px 5px #dedede;
 }
 
 .item_menu a {
@@ -76,9 +235,14 @@ body {
   height: 450px;
   border-radius: 8px;
   overflow: hidden;
-  box-shadow: -2px 9px 5px -9px #000000;
+  box-shadow: 0px 2px 4px #dedede;
   cursor: pointer;
 }
+.card-book:hover {
+  background-color: #fff;
+  box-shadow: 2px 1px 7px #696969;
+}
+
 .head-card-book {
   width: 100%;
   height: 280px !important;
@@ -101,10 +265,19 @@ body {
   color: #2f9be8;
   font-size: 11px;
 }
+.lbl_cat {
+  background-color: #dedede;
+  width: fit-content;
+  padding: 6px;
+  border-radius: 6px;
+  display: block;
+  font-size: 11px;
+  word-wrap: inherit;
+}
 
 .price_book {
   width: 100%;
-  font-size: 19px;
+  font-size: 16px;
   font-weight: bold;
 }
 .btn_buy {
@@ -113,14 +286,18 @@ body {
   border-radius: 8px;
   padding-left: 6px !important;
   padding-right: 6px !important;
+  padding: 10px !important;
   color: #ffffff;
+  font-size: 14px;
+}
+
+.btn_new {
   float: right;
-  font-size: 25px;
+  margin-top: 10px;
 }
 
 .btn_sell {
   background-color: transparent !important;
-  color: #ffffff !important;
   border: none;
   border-radius: 50% !important;
   width: 40px !important;
@@ -128,6 +305,7 @@ body {
   line-height: 40px !important;
   font-size: 20px !important;
   float: left;
+  font-weight: bold;
   margin-left: 80%;
 }
 
@@ -251,11 +429,15 @@ thead tr th {
   background-color: #2f9be8 !important;
   color: #ffffff;
   border-style: none !important;
+  font-size: 14px !important;
   border-bottom: none !important;
+  font-weight: normal !important;
 }
 
 .categ-libro {
   margin-top: 0px !important;
+  padding: 10px;
+  margin-top: 20px !important;
 }
 
 .num_car {
@@ -272,13 +454,18 @@ thead tr th {
 }
 
 .categoria_libro {
-  width: 100%;
   float: left;
-  padding: 5px;
-
+  border-radius: 15px;
+  padding: 10px;
+  border: 1px solid #dedede;
   margin: 2px;
   text-align: center;
   cursor: pointer;
+}
+
+.categoria_active {
+  background-color: #2f9be8 !important;
+  color: #fff !important;
 }
 
 .categoria_libro:hover {
@@ -287,6 +474,18 @@ thead tr th {
 .table > :not(caption) > * > * {
   border-bottom: none !important;
 }
+
+.btn-edit {
+  color: #2f9be8;
+  font-size: 20px !important;
+  background-color: #a9dbff63;
+}
+
+.btn-edit:hover {
+  background-color: #65b1e75e;
+  color: #2f9be8;
+}
+
 @media screen and (min-width: 481px) {
   .card-book {
     width: 90% !important;
@@ -304,14 +503,14 @@ thead tr th {
     float: left !important;
     margin-left: 2% !important;
   }
-  .img_item_car {
+  categ_book .img_item_car {
     height: auto !important;
   }
 }
 
 @media screen and (min-width: 1024px) {
   .card-book {
-    width: 21% !important;
+    width: 16% !important;
     float: left !important;
     margin-left: 2% !important;
   }

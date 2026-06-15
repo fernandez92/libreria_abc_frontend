@@ -39,14 +39,14 @@ const llenarLibros = async (categoria) => {
 
         <div class="body-card-book">
             <p class="name_book">${item.nombre}</p>
-            <p class="categ_book">${item.categoria_id.nombre_categoria}</p>
+            <p class="categ_book"><div class="lbl_cat"> ${item.categoria_id.nombre_categoria}</div></p>
             <div class="price_book">
-                S/ ${item.precio}
-                <button class="btn_buy" cod_prod=${item.producto_id}>
-                    <i class="fa-solid fa-cart-shopping"></i>
-                </button>
-
+                S/ ${item.precio}               
             </div>
+
+             <button class="btn_buy" cod_prod=${item.producto_id}>
+                    <i class="fa-solid fa-cart-shopping"></i> Agregar
+                </button>
 
         </div>
 
@@ -172,6 +172,7 @@ const saveBook = async () => {
 const listar_productos_tabla = async () => {
   const productos = await servProducto.getProductos();
   lista_libros = productos;
+  console.log(lista_libros);
   if (Array.isArray(lista_libros)) {
     let tboby = $(".tbl-libs tbody");
     tboby.html("");
@@ -188,6 +189,14 @@ const listar_productos_tabla = async () => {
                     <th scope="col">${item.stock_actual}</th>
                     <th scope="col">${item.stock_minimo}</th>
 
+                    <th scope="col">
+                    <button type="button" cod_edit="${item.producto_id}" class="btn btn-edit" data-bs-toggle="modal"
+            data-bs-target="#exampleModal">
+                    <i class="fa-solid fa-pen-to-square"></i>
+                    </button>              
+                    </th>
+
+
                 </tr>
 
         `,
@@ -198,6 +207,24 @@ const listar_productos_tabla = async () => {
 
 $(".new-book").click(function () {
   saveBook();
+});
+
+$("body").on("click", ".btn-edit", function () {
+  const cod = $(this).attr("cod_edit");
+  const libro = lista_libros.filter((item) => item.producto_id == cod);
+  console.log(libro);
+  $("#id").val(libro[0].producto_id);
+  $("#nombre").val(libro[0].nombre);
+  $("#portada").val(libro[0].portada);
+  $("#descripcion").val(libro[0].descripcion);
+  $("#precio").val(libro[0].precio);
+  $("#stock").val(libro[0].stock_actual);
+  $("#stock_minimo").val(libro[0].stock_minimo);
+  $("#categoria").val(libro[0].categoria_id.categoria_id);
+
+  $(".link_portada").html(
+    `<a href="${libro[0].portada}" target="_blank">${libro[0].portada}</a>`,
+  );
 });
 
 $(this).ready(() => {
