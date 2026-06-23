@@ -17,8 +17,8 @@
         <div class="col-lg-4 col-md-6 col-sm-12 control-search">
             <div class="input-group mb-3">
                 <span class="input-group-text" id="basic-addon1"><i class="fa-solid fa-magnifying-glass"></i></span>
-                <input type="text" class="form-control search_control" placeholder="Buscar cliente..."
-                    aria-label="Buscar">
+                <input type="text" class="form-control search_control" id="buscar_cliente"
+                    placeholder="Buscar cliente..." aria-label="Buscar">
             </div>
         </div>
 
@@ -29,11 +29,12 @@
         <table class="table tbl-clis">
             <thead>
                 <tr>
-                    <th scope="col">#</th>
-                    <th scope="col">Nombres</th>
-                    <th scope="col">Nro. doc.</th>
-                    <th scope="col">Dirección</th>
-                    <th scope="col">Teléfono</th>
+                    <th>#</th>
+                    <th>Nombres</th>
+                    <th>Nro. doc.</th>
+                    <th>Dirección</th>
+                    <th>Teléfono</th>
+                    <th></th>
                 </tr>
             </thead>
             <tbody>

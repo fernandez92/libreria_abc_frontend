@@ -13,4 +13,8 @@ export class ServicioProductos extends Ajax {
   async postLibros(data) {
     return await this.ajaxSubmitPOST(this.urlBase.productos, data);
   }
+
+  async putLibros(id, data) {
+    return await this.ajaxSubmitPUT(this.urlBase.productos + "/" + id, data);
+  }
 }

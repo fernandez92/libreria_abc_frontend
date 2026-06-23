@@ -17,4 +17,5 @@
     # REGLA EXACTA: Transforma /page-libros en index.php?opt=page&page=libros
     # ([^-]+) captura todo lo que esté después del guion
     RewriteRule ^page-([^-/]+)/?$ index.php?opt=page&page=$1 [L,QSA]
+    RewriteRule ^login/?$ index.php?opt=login [L,QSA]
 </IfModule>

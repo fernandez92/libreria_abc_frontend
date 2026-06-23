@@ -1,3 +1,6 @@
+<?php
+session_start();
+?>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -8,15 +11,57 @@
     <link href="assets/css/bootstrap.min.css" rel="stylesheet">
     <link href="assets/css/my_style.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="icon" type="image/x-icon" href="./assets/img/logo.ico">
 </head>
 
-<body>
+<body style="background-color:#eeeeee;">
 
-    <div class="content">
+    <div class="loading">
+
+        <div class="info_loading">
+            <img src="assets/img/logo.png" style="width:90px;height:130px;">
+            <div class="loading-container">
+                <div class="loader"></div>
+                <p>Cargando...</p>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="content fade-page">
+
+        <?php
+         $method= $_SERVER['REQUEST_METHOD'];
+     if($method=="GET")
+                    {
+                        $opt=$_GET['opt']??"";
+                         if(isset($opt))
+                            {
+                          
+                          if($opt=="login")
+                            {
+                                 include_once './components/login.php';
+                            }
+                            }
+                    }
+    ?>
 
 
 
 
+        <?php
+ $method= $_SERVER['REQUEST_METHOD'];
+ if($method=="GET")
+                    {
+                        $opt=$_GET['opt']??"";
+                         if(isset($opt))
+                            {
+                          
+                          if($opt=="page")
+                            {
+
+
+        ?>
 
         <div class="row">
 
@@ -71,7 +116,7 @@
 
                                                     else if ($page=="libro")
                                                     {
-                                                         include_once './components/libros_categorias.php';
+                                                
                                                         include_once './components/libros.php';
                                                     }
                                             }
@@ -96,7 +141,12 @@
             </div>
 
         </div>
-
+        <?php
+                            }
+                            
+                            }
+                    }
+?>
 
 
 
@@ -111,6 +161,9 @@
 
 
 
+
+
+
     <?php
                   $method= $_SERVER['REQUEST_METHOD'];
 
@@ -119,13 +172,14 @@
                         $opt=$_GET['opt']??"";
                          if(isset($opt))
                             {
-                          
+                           
                           if($opt=="page")
                             {
                                
                                 $page=$_GET['page'];
                                  if(isset($page))
                                     {
+                                        
                                         if(!empty($page))
                                             {
                                                 ?>
@@ -165,13 +219,24 @@ else if ($page=="libro") {
                                             }
                                             
                                     }
+
+                              
                                      
                             }
+                        else{
+                            ?>
+    <script src="js/functions/login.js" type="module"></script>
+    <?php
+                        }
+ 
+
                             
                             }
                     }
                 
                 ?>
+
+    <script src="js/verify.js" type="module"></script>
 
 
 

@@ -18,8 +18,8 @@
         <div class="col-lg-4 col-md-6 col-sm-12 control-search">
             <div class="input-group mb-3">
                 <span class="input-group-text" id="basic-addon1"><i class="fa-solid fa-magnifying-glass"></i></span>
-                <input type="text" class="form-control search_control" placeholder="Buscar usuario..."
-                    aria-label="Buscar">
+                <input type="text" id="buscar_usuario" class="form-control search_control"
+                    placeholder="Buscar usuario..." aria-label="Buscar">
             </div>
         </div>
 
@@ -32,11 +32,11 @@
         <table class="table tbl-usus">
             <thead>
                 <tr>
-                    <th scope="col">#</th>
-                    <th scope="col">Usuario</th>
-                    <th scope="col">Rol</th>
-                    <th scope="col">Clave</th>
-                    <th scope="col"></th>
+                    <th>#</th>
+                    <th>Usuario</th>
+                    <th>Rol</th>
+                    <th>Clave</th>
+                    <th></th>
                 </tr>
             </thead>
             <tbody>
@@ -77,6 +77,7 @@
 
                     <div class="col-lg-6 col-md-6 col-sm-12 cont-input">
                         <p class="title_control_form"> Nombre de usuario :</p>
+                        <input type="hidden" name="id" id="id" value="0">
                         <input type="text" name="usuario" id="usuario" class="form-control" cod_sel="0"
                             placeholder="admin">
                     </div>

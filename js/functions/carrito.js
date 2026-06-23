@@ -14,6 +14,7 @@ const mostrarProductos = () => {
         let items = "";
 
         if (productos_carrito.length > 0) {
+          console.log(productos_carrito);
           productos_carrito.map((item) => {
             items += `
             
@@ -23,8 +24,9 @@ const mostrarProductos = () => {
                     <div class="col-lg-1 col-md-4 col-sm-12 img_item_car">
                         <img src="${item.img}" alt="">
                     </div>
-                    <div class="info_item_car col-lg-8 col-md-8 col-sm-12 p-2">
-                        <p>${item.nombre}</p>
+                    <div class="info_item_car col-lg-8 col-md-8 col-sm-12 p-2 fw-bold">
+                        <p class="fs-6">${item.nombre}</p>
+                        <p class="lbl_cat">${item.categoria}</p>
                         <p class="precio_item_carrito">S/ ${item.precio_unitario}</p>
                     </div>
                     <div class="actions_item_car col-lg-3 col-md-12 col-sm-12 p-2">
@@ -38,6 +40,10 @@ const mostrarProductos = () => {
                         <button class="quit btn_item"  dt_btn="${item.id_libro}" tp_opt="quit">
                             <i class="fa-solid fa-minus"></i>
                         </button>
+
+                      <div class="del_lib" dt_btn="${item.id_libro}" >
+                        <i class="fa-solid fa-trash"></i>
+                      </div>
 
                     </div>
                 </div>
@@ -72,6 +78,7 @@ const aumenta_disminuir = (valor, id_libro) => {
         prod_temp.push({
           id_libro: item.id_libro,
           nombre: item.nombre,
+          categoria: item.categoria,
           cantidad: valor_cantidad,
           stock: item.stock,
           precio_unitario: item.precio_unitario,
@@ -84,6 +91,7 @@ const aumenta_disminuir = (valor, id_libro) => {
       prod_temp.push({
         id_libro: item.id_libro,
         nombre: item.nombre,
+        categoria: item.categoria,
         cantidad: item.cantidad,
         stock: item.stock,
         precio_unitario: item.precio_unitario,
@@ -112,13 +120,13 @@ const cargar_importes = () => {
       stotal = (tot / 1.8).toFixed(2);
       igv = (tot - stotal).toFixed(2);
 
-      $(".stotal").html(stotal);
-      $(".igv").html(igv);
-      $(".total").html(tot);
+      $(".stotal").html("S/ " + stotal);
+      $(".igv").html("S/ " + igv);
+      $(".total").html("S/ " + tot);
     } else {
-      $(".stotal").html("0.00");
-      $(".igv").html("0.00");
-      $(".total").html("0.00");
+      $(".stotal").html("S/ 0.00");
+      $(".igv").html("S/ 0.00");
+      $(".total").html("S/ 0.00");
     }
   }
 };
@@ -129,6 +137,18 @@ $("body").on("click", ".btn_item", function () {
   const valor = _tipo == "add" ? 1 : -1;
 
   aumenta_disminuir(valor, _id_libro);
+});
+
+$("body").on("click", ".del_lib", function () {
+  const cod = $(this).attr("dt_btn");
+  const jsonLibs = JSON.parse(localStorage.getItem("carrito"));
+  if (Array.isArray(jsonLibs)) {
+    console.log(cod);
+    const data = jsonLibs.filter((item) => item.id_libro != cod);
+    localStorage.setItem("carrito", JSON.stringify(data));
+    mostrarProductos();
+    num_carrito();
+  }
 });
 
 $(document).ready(function () {

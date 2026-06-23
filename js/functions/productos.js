@@ -4,6 +4,7 @@ import { alertErrorRight, alertSuccessRight } from "../swAlert.js";
 const servProducto = new ServicioProductos();
 export let lista_libros = [];
 export let libros_seleccionados = [];
+let timer;
 
 export const num_carrito = () => {
   if (localStorage.getItem("carrito") == "") {
@@ -12,7 +13,6 @@ export const num_carrito = () => {
     const items = JSON.parse(localStorage.getItem("carrito"));
 
     if (Array.isArray(items)) {
-      console.log(items);
       $(".num_car").html(items.length);
     }
   }
@@ -25,7 +25,6 @@ const llenarLibros = async (categoria) => {
   if ($(".mant-libros").html() == undefined) {
     if (Array.isArray(lista_libros)) {
       lista_libros.map((item) => {
-        console.log(categoria + "----" + item.categoria_id);
         if (
           categoria == "" ||
           (categoria != "" && categoria == item.categoria_id.categoria_id)
@@ -44,9 +43,11 @@ const llenarLibros = async (categoria) => {
                 S/ ${item.precio}               
             </div>
 
+            <div class="btns_buys">
              <button class="btn_buy" cod_prod=${item.producto_id}>
                     <i class="fa-solid fa-cart-shopping"></i> Agregar
                 </button>
+</div>
 
         </div>
 
@@ -71,6 +72,7 @@ const agregarNuevoProductoCarrito = (libro_select) => {
   libros_seleccionados.push({
     id_libro: libro_select[0].producto_id,
     nombre: libro_select[0].nombre,
+    categoria: libro_select[0].categoria_id.nombre_categoria,
     cantidad: 1,
     stock: libro_select[0].stock_actual,
     precio_unitario: libro_select[0].precio,
@@ -130,6 +132,17 @@ $("body").on("click", ".btn_buy", function () {
   num_carrito();
 });
 
+const new_book = () => {
+  $("#nombre").val("");
+  $("#portada").val("");
+  $("#descripcion").val("");
+  $("#precio").val("0.00");
+  $("#stock").val("0");
+  $("#stock_minimo").val("0");
+  $("#categoria").val(1);
+};
+
+//--- nuevo
 const saveBook = async () => {
   const data = {
     nombre: $("#nombre").val(),
@@ -154,25 +167,80 @@ const saveBook = async () => {
   } else if (data.stock_minimo <= 0) {
     alertErrorRight("Agregar el stock minimo.");
   } else {
-    await servProducto.postLibros(data).then((resp) => {
+    await servProducto.postLibros(data).then(async (resp) => {
       if (resp.success) {
         $("#exampleModal").modal("hide");
 
         if (resp.success == true) {
           alertSuccessRight(resp.message);
+          new_book();
+          await listaLibros();
+          listar_productos_tabla();
         } else {
           alertErrorRight(resp.message);
         }
-        listar_productos_tabla();
       }
     });
   }
 };
 
-const listar_productos_tabla = async () => {
+//------------------ editar
+const edit = async (id) => {
+  const data = {
+    nombre: $("#nombre").val(),
+    portada: $("#portada").val(),
+    descripcion: $("#descripcion").val(),
+    precio: $("#precio").val(),
+    stock_actual: $("#stock").val(),
+    stock_minimo: $("#stock_minimo").val(),
+    categoria_id: {
+      categoria_id: $("#categoria").val(),
+    },
+  };
+
+  if (data.nombre == "") {
+    alertErrorRight("Ingresar el nombre");
+  } else if (data.descripcion == "") {
+    alertErrorRight("Agregar la descripción");
+  } else if (data.precio <= 0) {
+    alertErrorRight("Ingresar el precio.");
+  } else if (data.stock_actual <= 0) {
+    alertErrorRight("Ingresar el stock.");
+  } else if (data.stock_minimo <= 0) {
+    alertErrorRight("Agregar el stock minimo.");
+  } else {
+    await servProducto.putLibros(id, data).then(async (resp) => {
+      if (resp.success) {
+        $("#exampleModal").modal("hide");
+
+        if (resp.success == true) {
+          alertSuccessRight(resp.message);
+          new_book();
+          await listaLibros();
+          listar_productos_tabla();
+        } else {
+          alertErrorRight(resp.message);
+        }
+      }
+    });
+  }
+};
+
+const grabar = () => {
+  const id = $("#id").val();
+  if (id == 0) {
+    saveBook();
+  } else {
+    edit(id);
+  }
+};
+
+const listaLibros = async () => {
   const productos = await servProducto.getProductos();
   lista_libros = productos;
-  console.log(lista_libros);
+};
+
+const listar_productos_tabla = async () => {
   if (Array.isArray(lista_libros)) {
     let tboby = $(".tbl-libs tbody");
     tboby.html("");
@@ -180,21 +248,21 @@ const listar_productos_tabla = async () => {
       tboby.append(
         `
         <tr>
-                    <th scope="col">${index + 1}</th>
-                    <th scope="col">${item.categoria_id.nombre_categoria}</th>
-                    <th scope="col">${item.nombre}</th>
-                    <th scope="col">${item.descripcion}</th>
-                    <th scope="col">${item.portada}</th>
-                    <th scope="col">${item.precio}</th>
-                    <th scope="col">${item.stock_actual}</th>
-                    <th scope="col">${item.stock_minimo}</th>
+                    <td>${index + 1}</td>
+                    <td>${item.categoria_id.nombre_categoria}</td>
+                    <td>${item.nombre}</td>
+                    <td>${item.descripcion}</td>
+                    <td>${item.portada}</td>
+                    <td>${item.precio}</td>
+                    <td>${item.stock_actual}</td>
+                    <td>${item.stock_minimo}</td>
 
-                    <th scope="col">
+                    <td>
                     <button type="button" cod_edit="${item.producto_id}" class="btn btn-edit" data-bs-toggle="modal"
             data-bs-target="#exampleModal">
-                    <i class="fa-solid fa-pen-to-square"></i>
+                    <i class="fa-solid fa-pen"></i>
                     </button>              
-                    </th>
+                    </td>
 
 
                 </tr>
@@ -205,14 +273,27 @@ const listar_productos_tabla = async () => {
   }
 };
 
+$("#buscar_libro").keyup(function () {
+  const texto = $(this).val();
+  clearTimeout(timer);
+  timer = setTimeout(async () => {
+    await listaLibros();
+    const filter = lista_libros.filter((item) =>
+      item.nombre.toLowerCase().includes(texto),
+    );
+
+    lista_libros = filter;
+    listar_productos_tabla();
+  }, 1500);
+});
+
 $(".new-book").click(function () {
-  saveBook();
+  grabar();
 });
 
 $("body").on("click", ".btn-edit", function () {
   const cod = $(this).attr("cod_edit");
   const libro = lista_libros.filter((item) => item.producto_id == cod);
-  console.log(libro);
   $("#id").val(libro[0].producto_id);
   $("#nombre").val(libro[0].nombre);
   $("#portada").val(libro[0].portada);
@@ -227,8 +308,9 @@ $("body").on("click", ".btn-edit", function () {
   );
 });
 
-$(this).ready(() => {
+$(this).ready(async () => {
   listaProductos();
+  await listaLibros();
   listar_productos_tabla();
   num_carrito();
 });

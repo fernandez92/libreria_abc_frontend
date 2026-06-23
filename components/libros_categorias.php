@@ -7,7 +7,6 @@
      </div>
 
      <div class="col-lg-12 categ-libro"></div>
-
      <div class="col-lg-12 books-list"></div>
 
  </div>

@@ -1,19 +1,41 @@
 <div class="row cont-car">
 
-    <div class="col-lg-9 col-md-6 col-sm-12 lista_carrito">
+    <div class="col-lg-8 col-md-6 col-sm-12 lista_carrito">
 
     </div>
 
-    <div class="col-lg-3 col-md-6 col-sm-12 totals">
+    <div class="col-lg-4 col-md-6 col-sm-12 totals">
 
-        <div class="item_totals"><b>Op. gravada :</b> S/ <label class="stotal">0.00</label></div>
-        <div class="item_totals"><b>I.G.V. :</b> S/ <label class="igv">0.00</label></div>
-        <div class="item_totals"><b>Total :</b> S/ <label class="total">0.00</label></div>
+        <div class="item_totals">
+            <div class="lbl_stotal" style="text-indent:10px;padding:5px;">Op. gravada :</div>
+            <div class="stotal" style="padding:5px;">S/ 0.00</div>
+        </div>
+        <div class="item_totals">
+            <div class="lbl_stotal" style="text-indent:10px;padding:5px;">I.G.V. :</div>
+            <div class="igv" style="padding:5px;">S/ 0.00</div>
+        </div>
+
+        <hr style="color:#fff; width:100%;float:left;">
 
 
-        <button type="button" class="btn_pay" data-bs-toggle="modal" data-bs-target="#exampleModal">
-            <i class="fa-solid fa-circle-dollar-to-slot"></i> &nbsp; Procesar pago
-        </button>
+        <div class="item_totals">
+            <div class="lbl_stotal" style="width:100%;text-align:left;padding:5px;">Total a pagar:</div>
+            <div class="total" style="width:100%;font-size:25px;padding:5px;">S/ 0.00</div>
+        </div>
+
+
+        <div
+            style="float:left;width:100%;padding:15px;background-color:#ffffff;border-radius:9px;box-shadow:0px 2px 4px #dedede; ">
+            <button type="button" class="btn_pay" data-bs-toggle="modal" data-bs-target="#exampleModal">
+                <i class="fa-regular fa-credit-card"></i> &nbsp; Procesar pago
+
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i class="fa-solid fa-circle-chevron-right"></i>
+
+            </button>
+        </div>
+
+
+
 
 
     </div>
@@ -35,15 +57,16 @@
             </div>
 
 
-            <div class="modal-body">
+            <div class="modal-body modal_fin_venta">
 
 
                 <div class="row">
 
                     <div class="col-lg-6 col-md-6 col-sm-12">
-                        Tipo documento:
+                        <i class="fa-solid fa-receipt"></i> Tipo documento:
                     </div>
                     <div class="col-lg-6 col-md-6 col-sm-12">
+
                         <select name="tipo_documento" id="tipo_documento" class="form-control">
                             <option value="TICKET">TICKET</option>
                             <option value="BOLETA">BOLETA</option>
@@ -54,7 +77,7 @@
                     <div style="width:100%;height:20px;"></div>
 
                     <div class="col-lg-6 col-md-6 col-sm-12">
-                        Serie:
+                        <i class="fa-solid fa-arrow-up-1-9"></i> Serie:
                     </div>
                     <div class="col-lg-6 col-md-6 col-sm-12 serie_doc">
                         <select name="serie" id="serie" class="form-control">
@@ -65,7 +88,7 @@
                 <div style="width:100%;height:20px;"></div>
 
                 <div class="col-lg-6 col-md-6 col-sm-12">
-                    Medio de pago:
+                    <i class="fa-solid fa-circle-dollar-to-slot"></i> Medio de pago:
                 </div>
                 <div class="col-lg-6 col-md-6 col-sm-12">
                     <select name="medio_de_pago" id="medio_de_pago" class="form-control">
@@ -80,7 +103,7 @@
                 <div style="width:100%;height:20px;"></div>
 
                 <div class="col-lg-12 col-md-6 col-sm-12">
-                    Cliente :
+                    <i class="fa-solid fa-person"></i> Cliente :
                 </div>
                 <div class="col-lg-12 col-md-6 col-sm-12">
                     <input type="text" name="cliente" id="cliente" class="form-control" cod_sel="0">

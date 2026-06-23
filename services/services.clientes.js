@@ -13,4 +13,8 @@ export class ServicioClientes extends Ajax {
   async postCliente(data) {
     return await this.ajaxSubmitPOST(this.urlBase.clientes, data);
   }
+
+  async putCliente(data, id) {
+    return await this.ajaxSubmitPUT(this.urlBase.clientes + "/" + id, data);
+  }
 }
